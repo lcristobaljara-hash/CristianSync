@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Administrador</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/admin.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>👨‍🍳 Panel del Restaurante</h1>
+
+<div>
+
+<a href="/inicio">🏠 Inicio</a>
+
+<a href="/logout">🚪 Salir</a>
+
+</div>
+
+</header>
+
+<div class="contenedor">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Ticket</th>
+
+<th>Cliente</th>
+
+<th>Comida</th>
+
+<th>Cantidad</th>
+
+<th>Total</th>
+
+<th>Estado</th>
+
+<th>Acción</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for pedido in pedidos %}
+
+<tr>
+
+<td>#{{ pedido["ticket"] }}</td>
+
+<td>{{ pedido["cliente"] }}</td>
+
+<td>{{ pedido["comida"] }}</td>
+
+<td>{{ pedido["cantidad"] }}</td>
+
+<td>S/. {{ pedido["total"] }}</td>
+
+<td>{{ pedido["estado"] }}</td>
+
+<td>
+
+{% if pedido["estado"]=="En espera" %}
+
+<a href="/preparar/{{ pedido['id'] }}" class="btn azul">
+
+Preparar
+
+</a>
+
+{% elif pedido["estado"]=="Preparando" %}
+
+<a href="/entregar/{{ pedido['id'] }}" class="btn verde">
+
+Entregar
+
+</a>
+
+{% else %}
+
+<button class="btn gris">
+
+Finalizado
+
+</button>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+
+</html>

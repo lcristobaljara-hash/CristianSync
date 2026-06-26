@@ -1,0 +1,213 @@
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+
+}
+
+body{
+
+    background:linear-gradient(135deg,#ff5f3d,#ff8a5c);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:100vh;
+
+}
+
+.login-card{
+
+    width:420px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+    animation:aparecer .6s;
+
+}
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.logo{
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+}
+
+.logo{
+
+    font-size:55px;
+
+}
+
+.logo h1{
+
+    color:#ff5f3d;
+
+    font-size:40px;
+
+    margin-top:10px;
+
+    margin-bottom:10px;
+
+    font-weight:700;
+
+}
+.logo p{
+
+    color:#777;
+
+    margin-top:8px;
+
+    font-size:15px;
+
+}
+
+label{
+
+    display:block;
+
+    margin-top:18px;
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+}
+
+input{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    border:1px solid #ddd;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+input:focus{
+
+    border-color:#ff5f3d;
+
+    outline:none;
+
+}
+
+button{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#ff5f3d;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#ff3d15;
+
+    transform:scale(1.03);
+
+}
+
+.registro{
+
+    margin-top:25px;
+
+    text-align:center;
+
+}
+
+.registro a{
+
+    text-decoration:none;
+
+    color:#ff5f3d;
+
+    font-weight:bold;
+
+}
+
+.registro a:hover{
+
+    text-decoration:underline;
+
+}
+
+.error{
+
+    background:#ffd9d9;
+
+    color:#c62828;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+}
+
+.logo-icon{
+
+    display:block;
+
+    font-size:60px;
+
+    margin-bottom:10px;
+
+}

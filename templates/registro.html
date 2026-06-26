@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Registro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="logo">
+
+        <span class="logo-icon">🍔</span>
+
+        <h1>Comida FOOD</h1>
+
+        <p>
+            Crea una cuenta para comenzar a realizar pedidos
+        </p>
+
+    </div>
+
+    {% if mensaje %}
+
+    <div class="error">
+
+        {{ mensaje }}
+
+    </div>
+
+    {% endif %}
+
+    <form method="POST">
+
+        <label>👤 Nombre completo</label>
+
+        <input
+        type="text"
+        name="nombre"
+        placeholder="Ingrese su nombre"
+        required>
+
+        <label>📧 Usuario</label>
+
+        <input
+        type="text"
+        name="usuario"
+        placeholder="Ingrese un usuario"
+        required>
+
+        <label>🔒 Contraseña</label>
+
+        <input
+        type="password"
+        name="password"
+        placeholder="Ingrese una contraseña"
+        required>
+
+        <button type="submit">
+
+            📝 Crear cuenta
+
+        </button>
+
+    </form>
+
+    <div class="registro">
+
+        ¿Ya tienes una cuenta?
+
+        <br><br>
+
+        <a href="/">
+
+            Iniciar sesión
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

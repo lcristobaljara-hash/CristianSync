@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Comida FOOD</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="logo">
+
+        🍔
+
+        <h1>Comida FOOD</h1>
+
+
+    </div>
+
+    {% if mensaje %}
+
+    <div class="error">
+
+        {{ mensaje }}
+
+    </div>
+
+    {% endif %}
+
+    <form method="POST">
+
+        <label>👤 Usuario</label>
+
+        <input
+        type="text"
+        name="usuario"
+        placeholder="Ingrese su usuario"
+        required>
+
+        <label>🔒 Contraseña</label>
+
+        <input
+        type="password"
+        name="password"
+        placeholder="Ingrese su contraseña"
+        required>
+
+        <button type="submit">
+
+            🚀 Ingresar
+
+        </button>
+
+    </form>
+
+    <div class="registro">
+
+        ¿No tienes una cuenta?
+
+        <br><br>
+
+        <a href="/registro">
+
+            Crear cuenta
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

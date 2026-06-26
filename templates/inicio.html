@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lamport Bakery</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/inicio.css') }}">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        🍔 <span>Comida FOOD</span>
+
+    </div>
+
+    <div class="usuario">
+
+        <span class="saludo">
+
+            👋 Hola, <strong>{{ nombre }}</strong>
+
+        </span>
+
+        <a href="/historial">📋 Mis pedidos</a>
+
+        <a href="/admin">👨‍🍳 Admin</a>
+
+        <a href="/logout" class="salir">🚪 Salir</a>
+
+    </div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-texto">
+
+        <h1>
+
+            ¿Qué deseas comer hoy?
+
+        </h1>
+
+        <p>
+
+            Realiza tu pedido y el restaurante lo atenderá
+            utilizando el <strong>Algoritmo de Lamport (Bakery)</strong>.
+
+        </p>
+
+    </div>
+
+    <div class="ticket">
+
+        <h3>🎟 Ticket actual</h3>
+
+        <h1>#{{ turno_actual }}</h1>
+
+        <span>Siguiente turno disponible</span>
+
+    </div>
+
+</section>
+
+<!-- ================= COMIDAS ================= -->
+
+<section class="comidas">
+
+{% for comida in comidas %}
+
+<div class="card">
+
+    <img
+    src="{{ url_for('static', filename='img/' + comida['imagen']) }}"
+    alt="{{ comida['nombre'] }}">
+
+    <div class="info">
+
+        <h2>{{ comida["nombre"] }}</h2>
+
+        <p>{{ comida["descripcion"] }}</p>
+
+        <div class="precio">
+
+            S/. {{ comida["precio"] }}
+
+        </div>
+
+        <form action="/pedido" method="POST">
+
+            <input
+            type="hidden"
+            name="comida"
+            value="{{ comida['id'] }}">
+
+            <div class="acciones">
+
+                <input
+                type="number"
+                name="cantidad"
+                min="1"
+                value="1">
+
+                <button type="submit">
+
+                    🛒 Pedir ahora
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</section>
+
+</body>
+
+</html>
