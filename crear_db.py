@@ -1,14 +1,15 @@
 import sqlite3
 
 # Crear o conectar a la base de datos
-conexion = sqlite3.connect("pedidos.db")
+conexion = sqlite3.connect("cristian.db")
 cursor = conexion.cursor()
 
 # ============================
-# TABLA CLIENTES
+# TABLA USUARIOS
 # ============================
+
 cursor.execute("""
-CREATE TABLE IF NOT EXISTS clientes(
+CREATE TABLE IF NOT EXISTS usuarios(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL,
     usuario TEXT UNIQUE NOT NULL,
@@ -17,98 +18,120 @@ CREATE TABLE IF NOT EXISTS clientes(
 """)
 
 # ============================
-# TABLA COMIDAS
+# TABLA SERVIDOR
 # ============================
+
 cursor.execute("""
-CREATE TABLE IF NOT EXISTS comidas(
+CREATE TABLE IF NOT EXISTS servidor(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    hora TEXT NOT NULL
+)
+""")
+
+# ============================
+# TABLA EQUIPOS
+# ============================
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS equipos(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL,
-    descripcion TEXT,
-    precio REAL NOT NULL,
-    imagen TEXT
+    hora_local TEXT NOT NULL
 )
 """)
 
 # ============================
-# TABLA PEDIDOS
+# TABLA SINCRONIZACIONES
 # ============================
+
 cursor.execute("""
-CREATE TABLE IF NOT EXISTS pedidos(
+CREATE TABLE IF NOT EXISTS sincronizaciones(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    cliente_id INTEGER,
-    ticket INTEGER,
-    total REAL,
+
+    equipo_id INTEGER,
+
+    hora_anterior TEXT,
+
+    hora_servidor TEXT,
+
+    hora_sincronizada TEXT,
+
     fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    estado TEXT DEFAULT 'En espera',
 
-    FOREIGN KEY(cliente_id)
-    REFERENCES clientes(id)
+    FOREIGN KEY(equipo_id)
+    REFERENCES equipos(id)
 )
 """)
 
 # ============================
-# TABLA DETALLE PEDIDOS
+# INSERTAR USUARIO ADMIN
 # ============================
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS detalle_pedido(
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    pedido_id INTEGER,
-    comida_id INTEGER,
-    cantidad INTEGER,
 
-    FOREIGN KEY(pedido_id)
-    REFERENCES pedidos(id),
-
-    FOREIGN KEY(comida_id)
-    REFERENCES comidas(id)
-)
-""")
-cursor.execute("SELECT COUNT(*) FROM comidas")
+cursor.execute("SELECT COUNT(*) FROM usuarios")
 
 if cursor.fetchone()[0] == 0:
 
-    comidas = [
+    cursor.execute("""
 
-        ("Pizza Familiar",
-         "Pizza de pepperoni con queso",
-         35.00,
-         "pizza.jpg"),
+    INSERT INTO usuarios
+    (nombre,usuario,password)
 
-        ("Hamburguesa",
-         "Hamburguesa con papas",
-         20.00,
-         "hamburguesa.jpg"),
+    VALUES
 
-        ("Pollo Broaster",
-         "Pollo con papas fritas",
-         28.00,
-         "pollo.jpg"),
+    ('Administrador','admin','123456')
 
-        ("Salchipapa",
-         "Salchicha con papas",
-         18.00,
-         "salchipapa.jpg"),
+    """)
 
-        ("Chaufa Especial",
-         "Arroz chaufa con pollo",
-         22.00,
-         "chaufa.jpg"),
+# ============================
+# INSERTAR HORA SERVIDOR
+# ============================
 
-        ("Lomo Saltado",
-         "Lomo saltado tradicional",
-         30.00,
-         "lomo.jpg")
+cursor.execute("SELECT COUNT(*) FROM servidor")
+
+if cursor.fetchone()[0] == 0:
+
+    cursor.execute("""
+
+    INSERT INTO servidor(hora)
+
+    VALUES('12:00:00')
+
+    """)
+
+# ============================
+# INSERTAR EQUIPOS
+# ============================
+
+cursor.execute("SELECT COUNT(*) FROM equipos")
+
+if cursor.fetchone()[0] == 0:
+
+    equipos = [
+
+        ("PC-01","11:58:10"),
+
+        ("PC-02","11:59:25"),
+
+        ("PC-03","12:01:42"),
+
+        ("PC-04","11:57:33")
 
     ]
 
     cursor.executemany("""
-    INSERT INTO comidas(nombre,descripcion,precio,imagen)
-    VALUES(?,?,?,?)
-    """, comidas)
-    conexion.commit()
+
+    INSERT INTO equipos
+    (nombre,hora_local)
+
+    VALUES(?,?)
+
+    """, equipos)
+
+conexion.commit()
+
 conexion.close()
 
 print("===================================")
 print("Base de datos creada correctamente")
-print("Archivo generado: pedidos.db")
+print("Archivo generado: cristian.db")
 print("===================================")

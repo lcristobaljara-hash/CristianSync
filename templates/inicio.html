@@ -4,10 +4,9 @@
 <head>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Lamport Bakery</title>
+<title>Cristian Sync</title>
 
 <link rel="stylesheet"
 href="{{ url_for('static', filename='css/inicio.css') }}">
@@ -16,27 +15,21 @@ href="{{ url_for('static', filename='css/inicio.css') }}">
 
 <body>
 
-<!-- ================= NAVBAR ================= -->
-
 <header class="navbar">
 
     <div class="logo">
-
-        🍔 <span>Comida FOOD</span>
-
+        🕒 <span>Cristian Sync</span>
     </div>
 
     <div class="usuario">
 
         <span class="saludo">
-
             👋 Hola, <strong>{{ nombre }}</strong>
-
         </span>
 
-        <a href="/historial">📋 Mis pedidos</a>
+        <a href="/historial">📋 Historial</a>
 
-        <a href="/admin">👨‍🍳 Admin</a>
+        <a href="/admin">🖥 Administrador</a>
 
         <a href="/logout" class="salir">🚪 Salir</a>
 
@@ -51,15 +44,14 @@ href="{{ url_for('static', filename='css/inicio.css') }}">
     <div class="hero-texto">
 
         <h1>
-
-            ¿Qué deseas comer hoy?
-
+            Sistema de Sincronización
         </h1>
 
         <p>
 
-            Realiza tu pedido y el restaurante lo atenderá
-            utilizando el <strong>Algoritmo de Lamport (Bakery)</strong>.
+            Implementación del
+            <strong>Algoritmo de Cristian</strong>
+            para sincronizar relojes en sistemas distribuidos.
 
         </p>
 
@@ -67,62 +59,49 @@ href="{{ url_for('static', filename='css/inicio.css') }}">
 
     <div class="ticket">
 
-        <h3>🎟 Ticket actual</h3>
+        <h3>🖥 Hora del Servidor</h3>
 
-        <h1>#{{ turno_actual }}</h1>
+        <h1>{{ hora_servidor }}</h1>
 
-        <span>Siguiente turno disponible</span>
+        <span>Servidor principal</span>
 
     </div>
 
 </section>
 
-<!-- ================= COMIDAS ================= -->
+<!-- ================= EQUIPOS ================= -->
 
 <section class="comidas">
 
-{% for comida in comidas %}
+{% for equipo in equipos %}
 
 <div class="card">
 
-    <img
-    src="{{ url_for('static', filename='img/' + comida['imagen']) }}"
-    alt="{{ comida['nombre'] }}">
-
     <div class="info">
 
-        <h2>{{ comida["nombre"] }}</h2>
+        <h2>
+            💻 {{ equipo["nombre"] }}
+        </h2>
 
-        <p>{{ comida["descripcion"] }}</p>
+        <p>
+
+            Hora local del equipo
+
+        </p>
 
         <div class="precio">
 
-            S/. {{ comida["precio"] }}
+            {{ equipo["hora_local"] }}
 
         </div>
 
-        <form action="/pedido" method="POST">
+        <form action="/sincronizar/{{ equipo['id'] }}" method="POST">
 
-            <input
-            type="hidden"
-            name="comida"
-            value="{{ comida['id'] }}">
+            <button type="submit">
 
-            <div class="acciones">
+                🔄 Sincronizar
 
-                <input
-                type="number"
-                name="cantidad"
-                min="1"
-                value="1">
-
-                <button type="submit">
-
-                    🛒 Pedir ahora
-
-                </button>
-
-            </div>
+            </button>
 
         </form>
 

@@ -5,9 +5,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Mis Pedidos</title>
+<title>Historial</title>
 
 <link rel="stylesheet"
 href="{{ url_for('static', filename='css/historial.css') }}">
@@ -16,39 +14,41 @@ href="{{ url_for('static', filename='css/historial.css') }}">
 
 <body>
 
-<header>
+<header class="navbar">
 
-<h1>📋 Mis Pedidos</h1>
+    <h2>🕒 Cristian Sync</h2>
 
-<div>
+    <div>
 
-<a href="/inicio">🏠 Inicio</a>
+        <a href="/inicio">Inicio</a>
 
-<a href="/logout">🚪 Salir</a>
+        <a href="/logout">Salir</a>
 
-</div>
+    </div>
 
 </header>
 
 <div class="contenedor">
 
-{% if pedidos %}
+<h1>
 
+Historial de Sincronizaciones
+
+</h1>
+<p>Total sincronizaciones: {{ historial|length }}</p>
 <table>
 
 <thead>
 
 <tr>
 
-<th>Ticket</th>
+<th>Equipo</th>
 
-<th>Comida</th>
+<th>Hora anterior</th>
 
-<th>Cantidad</th>
+<th>Hora servidor</th>
 
-<th>Total</th>
-
-<th>Estado</th>
+<th>Hora sincronizada</th>
 
 <th>Fecha</th>
 
@@ -58,49 +58,19 @@ href="{{ url_for('static', filename='css/historial.css') }}">
 
 <tbody>
 
-{% for pedido in pedidos %}
+{% for dato in historial %}
 
 <tr>
 
-<td>#{{ pedido.ticket }}</td>
+<td>{{ dato["nombre"] }}</td>
 
-<td>{{ pedido.nombre }}</td>
+<td>{{ dato["hora_anterior"] }}</td>
 
-<td>{{ pedido.cantidad }}</td>
+<td>{{ dato["hora_servidor"] }}</td>
 
-<td>S/. {{ pedido.total }}</td>
+<td>{{ dato["hora_sincronizada"] }}</td>
 
-<td>
-
-{% if pedido.estado=="En espera" %}
-
-<span class="espera">
-
-En espera
-
-</span>
-
-{% elif pedido.estado=="Preparando" %}
-
-<span class="preparando">
-
-Preparando
-
-</span>
-
-{% else %}
-
-<span class="entregado">
-
-Entregado
-
-</span>
-
-{% endif %}
-
-</td>
-
-<td>{{ pedido.fecha }}</td>
+<td>{{ dato["fecha"] }}</td>
 
 </tr>
 
@@ -109,24 +79,6 @@ Entregado
 </tbody>
 
 </table>
-
-{% else %}
-
-<div class="vacio">
-
-🍔
-
-<h2>No tienes pedidos todavía</h2>
-
-<a href="/inicio">
-
-Realizar pedido
-
-</a>
-
-</div>
-
-{% endif %}
 
 </div>
 
